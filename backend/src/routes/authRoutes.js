@@ -8,7 +8,7 @@ router.post("/register", register);
 router.post("/login", login);
 router.post("/logout", logout);
 
-// Route lấy thông tin user hiện tại (cần token)
+// Route lấy thông tin user hiện tại
 router.get("/me", authenticateToken, getCurrentUser);
 
 export default router;

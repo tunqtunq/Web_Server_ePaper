@@ -47,12 +47,6 @@ export const connectMQTT = () => {
       });
     });
 
-    client.on("message", (topic, message) => {
-      if (topic === "esp32/status") return;
-      if (topic === "esp32/response") {
-        console.log(`ESP32: ${message.toString()}`);
-      }
-    });
 
     client.on("reconnect", () => console.log("MQTT reconnecting..."));
     client.on("error", (err) => {
@@ -81,10 +75,10 @@ const publish = (topic, payload, qos = 1, retain = false) => {
       console.error(`Publish error:`, err.message);
       return false;
     }
-    // XUỐNG DÒNG ĐỂ DỄ NHÌN
+    
     console.log(`\nSent to ${topic}:`);
     console.log(payload);
-    console.log(''); // Dòng trống
+    console.log('');
   });
 
   return true;
@@ -156,3 +150,4 @@ export const unsubscribeFromTopic = (topic) => {
   });
   return true;
 };
+

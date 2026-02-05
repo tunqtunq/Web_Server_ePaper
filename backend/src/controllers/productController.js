@@ -144,7 +144,7 @@ export const sendProductToEink = wrap(async (req, res) => {
     { $set: { currentEinkId: null } }
   );
 
-  //  SAU ĐÓ MỚI SET currentEinkId cho sản phẩm hiện tại
+  //  set currentEinkId cho sản phẩm hiện tại
   product.currentEinkId = einkId;
   await product.save();
 

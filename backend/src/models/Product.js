@@ -46,7 +46,6 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    //  THÊM FIELD MỚI
     currentEinkId: {
       type: String,
       default: null,
@@ -57,12 +56,11 @@ const productSchema = new mongoose.Schema(
   }
 );
 
-// Virtual field để check xem có đang sale không
 productSchema.virtual('onSale').get(function() {
   return this.salePrice !== null && this.salePrice !== undefined && this.salePrice > 0;
 });
 
-// Đảm bảo virtual fields được include khi convert sang JSON
+// Đảm bảo fields được include khi convert sang JSON
 productSchema.set('toJSON', { virtuals: true });
 productSchema.set('toObject', { virtuals: true });
 
